@@ -4,3 +4,4 @@ folium==0.17.0
 pandas>=2.2.3,<2.3
 tenacity==8.5.0
 Flask==3.0.3
+Gunicorn==22.0.0
