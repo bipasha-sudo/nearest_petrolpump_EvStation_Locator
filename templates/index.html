@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range Finder — nearest fuel / charging stop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-vehicle="Petrol">
+
+  <div class="rail" aria-hidden="true">
+    <div class="rail-fill" id="rail-fill"></div>
+    <div class="rail-marker" id="rail-marker"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="wordmark"><span class="dot" id="wordmark-dot"></span>RANGE&nbsp;FINDER</div>
+    <div class="topbar-sub">nearest pump or plug, from what's left in the tank</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <form id="finder-form">
+
+        <fieldset class="vehicle-toggle" id="vehicle-toggle">
+          <legend>Vehicle</legend>
+          <label class="toggle-opt"><input type="radio" name="vehicle_type" value="Petrol" checked><span>Petrol</span></label>
+          <label class="toggle-opt"><input type="radio" name="vehicle_type" value="Diesel"><span>Diesel</span></label>
+          <label class="toggle-opt"><input type="radio" name="vehicle_type" value="EV"><span>EV</span></label>
+        </fieldset>
+
+        <label class="field">
+          <span class="field-label">Mileage <em id="mileage-unit">km / litre</em></span>
+          <input type="number" id="mileage" step="0.1" min="0.1" value="16" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Remaining <em id="capacity-unit">fuel, litres</em></span>
+          <input type="number" id="capacity" step="0.1" min="0" value="5" required>
+        </label>
+
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-label"><span>Estimated range</span><span id="gauge-value">0 km</span></div>
+          <div class="gauge-track"><div class="gauge-fill" id="gauge-fill"></div></div>
+        </div>
+
+        <div class="field location-field">
+          <span class="field-label">Your location</span>
+          <div class="latlng-row">
+            <input type="number" id="latitude" step="0.000001" placeholder="latitude" value="23.3441" required>
+            <input type="number" id="longitude" step="0.000001" placeholder="longitude" value="85.3096" required>
+            <button type="button" id="locate-btn" title="Use my current location">⌖</button>
+          </div>
+        </div>
+
+        <button type="submit" id="find-btn">Find nearest stop</button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel result-panel" id="result-panel" hidden>
+      <div class="result-head">
+        <span class="result-kicker" id="result-kicker">Nearest match</span>
+        <h2 id="result-title"></h2>
+        <p id="result-address"></p>
+      </div>
+
+      <p class="reachability" id="result-reachability"></p>
+
+      <dl class="stat-grid">
+        <div><dt>Distance</dt><dd id="stat-distance">—</dd></div>
+        <div><dt>Drive time</dt><dd id="stat-duration">—</dd></div>
+        <div><dt>Rating</dt><dd id="stat-rating">—</dd></div>
+      </dl>
+
+      <a id="gmaps-link" target="_blank" rel="noopener" class="btn-link">Open turn-by-turn in Google Maps ↗</a>
+
+      <div class="alternates">
+        <h3>Also nearby</h3>
+        <ol id="alternates-list"></ol>
+      </div>
+    </section>
+
+    <section class="panel map-panel">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
